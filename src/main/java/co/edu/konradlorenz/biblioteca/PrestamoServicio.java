@@ -23,7 +23,7 @@ public class PrestamoServicio {
 
     /** Registra un préstamo y descuenta una unidad del libro. */
     public void registrarPrestamo(int idLibro, int idUsuario, LocalDate fecha) throws SQLException {
-                // Solo descuenta si queda al menos una unidad
+        // Solo descuenta si queda al menos una unidad
         String descontar = """
                 UPDATE libros SET disponibles = disponibles - 1
                 WHERE id_libro = ? AND disponibles > 0""";
@@ -52,7 +52,7 @@ public class PrestamoServicio {
                 SELECT l.titulo
                 FROM prestamos p
                 INNER JOIN libros l ON l.id_libro = p.id_libro
-                WHERE p.fecha_devolucion = NULL
+                WHERE p.fecha_devolucion IS NULL
                   AND p.fecha_limite < ?
                 ORDER BY l.titulo""";
         List<String> titulos = new ArrayList<>();
