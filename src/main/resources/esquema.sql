@@ -2,7 +2,7 @@
 CREATE TABLE libros (
     id_libro    INT PRIMARY KEY,
     titulo      VARCHAR(150) NOT NULL,
-    disponibles INT NOT NULL
+    disponibles INT NOT NULL CHECK (disponibles >= 0)
 );
 
 CREATE TABLE usuarios (

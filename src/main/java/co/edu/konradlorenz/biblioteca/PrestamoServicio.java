@@ -23,10 +23,15 @@ public class PrestamoServicio {
 
     /** Registra un préstamo y descuenta una unidad del libro. */
     public void registrarPrestamo(int idLibro, int idUsuario, LocalDate fecha) throws SQLException {
-        String descontar = "UPDATE libros SET disponibles = disponibles - 1 WHERE id_libro = ?";
+                // Solo descuenta si queda al menos una unidad
+        String descontar = """
+                UPDATE libros SET disponibles = disponibles - 1
+                WHERE id_libro = ? AND disponibles > 0""";
         try (PreparedStatement ps = conexion.prepareStatement(descontar)) {
             ps.setInt(1, idLibro);
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new IllegalStateException("No hay unidades disponibles del libro " + idLibro);
+            }
         }
 
         String insertar = """
