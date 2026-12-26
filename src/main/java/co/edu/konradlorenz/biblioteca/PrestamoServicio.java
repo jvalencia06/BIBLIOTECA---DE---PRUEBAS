@@ -72,7 +72,7 @@ public class PrestamoServicio {
         String sql = """
                 SELECT l.titulo, COUNT(p.id_prestamo) AS total
                 FROM libros l
-                INNER JOIN prestamos p ON p.id_libro = l.id_libro
+                LEFT JOIN prestamos p ON p.id_libro = l.id_libro
                 GROUP BY l.id_libro, l.titulo
                 ORDER BY l.titulo""";
         Map<String, Integer> conteo = new LinkedHashMap<>();
